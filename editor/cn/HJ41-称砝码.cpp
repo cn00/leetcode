@@ -42,9 +42,9 @@ int main(){
     for(int i=1;i<len+1;i++){
         for(int j=1;j<sum+1;j++){
             if(Weight[i-1]>j){
-                dp[i][j]=dp[i-1][j];
+                dp[i][j]=dp[i-1][j];// 小于 j 的最优解从前一个物品选择复制
             }
-            else{
+            else{// 选与不选第j个物品
                 dp[i][j]=dp[i-1][j]||dp[i-1][j-Weight[i-1]];
             }
                 printf("%d-%-2d:",i,j);
